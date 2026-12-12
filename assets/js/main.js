@@ -202,3 +202,35 @@
   });
 
 })();
+
+/**
+ * Dark / Light Mode Toggle
+ */
+(function() {
+  const toggleBtn = document.getElementById('theme-toggle');
+  const icon = toggleBtn ? toggleBtn.querySelector('i') : null;
+
+  // Terapkan tema tersimpan saat halaman dibuka
+  if (localStorage.getItem('theme') === 'light') {
+    document.body.classList.add('light-mode');
+    if (icon) {
+      icon.classList.remove('bi-sun-fill');
+      icon.classList.add('bi-moon-fill');
+    }
+  }
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      document.body.classList.toggle('light-mode');
+      const isLight = document.body.classList.contains('light-mode');
+
+      // Simpan pilihan ke localStorage agar berlaku di semua halaman
+      localStorage.setItem('theme', isLight ? 'light' : 'dark');
+
+      if (icon) {
+        icon.classList.toggle('bi-sun-fill', !isLight);
+        icon.classList.toggle('bi-moon-fill', isLight);
+      }
+    });
+  }
+})();
